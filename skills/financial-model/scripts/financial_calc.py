@@ -120,8 +120,8 @@ def saas_metrics(inputs: dict) -> dict:
     cac_payback = (cac / (arpu * gross_margin)) if arpu > 0 and gross_margin > 0 else 0
 
     # Burn multiple (net burn / net new ARR)
-    net_new_arr_monthly = mrr * mrr_growth if mrr > 0 and mrr_growth > 0 else 0
-    burn_multiple = (monthly_burn / net_new_arr_monthly) if net_new_arr_monthly > 0 else None
+    net_new_arr_annualized = (mrr * 12.0 * mrr_growth) if mrr > 0 and mrr_growth > 0 else 0
+    burn_multiple = (monthly_burn / net_new_arr_annualized) if net_new_arr_annualized > 0 else None
 
     # Runway
     runway_months = (cash / monthly_burn) if monthly_burn > 0 and cash > 0 else None
